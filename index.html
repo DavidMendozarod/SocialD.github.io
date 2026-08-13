@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social D 🔥</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #1c1e21;
+            --text-sub: #65676b;
+            --border-color: #e4e6eb;
+            --accent-color: #2374e1;
+            --hover-bg: #f2f2f2;
+        }
+
+        body.dark-mode {
+            --bg-body: #18191a;
+            --bg-card: #242526;
+            --text-main: #e4e6eb;
+            --text-sub: #b0b3b8;
+            --border-color: #393a3b;
+            --hover-bg: #3a3b3c;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* LOGIN */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #242526;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .login-box h1 { margin-bottom: 10px; font-size: 2rem; }
+        .login-box p { color: #b0b3b8; margin-bottom: 20px; font-size: 0.9rem; }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #3a3b3c;
+            background: #3a3b3c;
+            color: white;
+            outline: none;
+        }
+
+        .notice-box {
+            background: #3a3b3c;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #e4e6eb;
+        }
+
+        .notice-box label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .notice-box input[type="checkbox"] {
+            margin-top: 3px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-main:hover { opacity: 0.9; }
+
+        /* FEED & SECCIONES */
+        #feed-screen { display: none; }
+
+        .navbar {
+            background: var(--bg-card);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .search-input {
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .main-layout {
+            display: flex;
+            max-width: 900px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .sidebar {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .menu-item:hover, .menu-item.active { background: var(--hover-bg); }
+
+        .feed-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        textarea {
+            width: 100%;
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text-main);
+            resize: none;
+            height: 70px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .post-author {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .verified-badge {
+            background: #1da1f2;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .post-actions {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn:hover { color: var(--text-main); }
+        .action-btn.liked { color: #e74c3c; }
+
+        .attach-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .attach-btn {
+            background: var(--hover-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .preview-media {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .age-badge {
+            font-size: 0.75rem;
+            background: #e74c3c;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 6px;
+        }
+
+        .chat-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .contacts-list {
+            width: 45%;
+            border-right: 1px solid var(--border-color);
+            padding-right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .contact-item {
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--hover-bg);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-item:hover { background: var(--border-color); }
+
+        .ban-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .ban-btn:hover {
+            background: #c0392b;
+        }
+
+        .chat-window {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            background: var(--hover-bg);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .chat-history {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .msg-bubble {
+            padding: 6px 12px;
+            border-radius: 12px;
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+
+        .msg-me { background: var(--accent-color); color: white; align-self: flex-end; }
+        .msg-them { background: var(--border-color); color: var(--text-main); align-self: flex-start; }
+        .msg-system { background: rgba(231, 76, 60, 0.2); color: #e74c3c; align-self: center; font-size:0.8rem; }
+
+        .call-container {
+            display: none;
+            background: #000;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>Social D 🔥</h1>
+            <p>Iniciar Sesión o Registrarse</p>
+            <input type="text" id="user-input" class="input-field" placeholder="Tu Nombre Completo" value="David Mendoza">
+            <input type="number" id="age-input" class="input-field" placeholder="Edad (14 o 15 años)" value="15" min="14" max="15">
+            <input type="password" class="input-field" placeholder="Contraseña">
+
+            <div class="notice-box">
+                <label>
+                    <input type="checkbox" id="age-check">
+                    <span><strong>Aviso importante:</strong> Acepto y confirmo que tengo 14 o 15 años de edad porque no soy un adulto.</span>
+                </label>
+            </div>
+
+            <button class="btn-main" onclick="entrarAFeed()">Entrar a la Red</button>
+        </div>
+    </div>
+
+    <div id="feed-screen">
+        <nav class="navbar">
+            <h2>Social D 🔥</h2>
+            <div id="profile-tag">👤 Usuario</div>
+        </nav>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <a class="menu-item active" onclick="switchTab('tab-inicio', this)">🏠 Inicio</a>
+                <a class="menu-item" onclick="switchTab('tab-perfil', this)">👤 Perfil</a>
+                <a class="menu-item" onclick="switchTab('tab-mensajes', this)">💬 Buscar y Chatear</a>
+                <a class="menu-item" onclick="switchTab('tab-media', this)">📸 Fotos y Videos</a>
+                <a class="menu-item" onclick="switchTab('tab-notificaciones', this)">🔔 Notificaciones</a>
+                <a class="menu-item" id="dark-toggle-btn" onclick="toggleDarkMode()">🌙 Modo Oscuro</a>
+                <a class="menu-item" onclick="cerrarSesion()" style="color:#e74c3c;">🚪 Cerrar Sesión</a>
+            </aside>
+
+            <section class="feed-content">
+                
+                <div id="tab-inicio" class="tab-content active">
+                    <div class="card" style="margin-bottom: 16px;">
+                        <textarea id="new-post-text" placeholder="¿Qué estás pensando hoy? 📝"></textarea>
+                        
+                        <div class="attach-bar">
+                            <label class="attach-btn">📸 Foto <input type="file" id="image-upload" accept="image/*" style="display:none;" onchange="previewMedia('img')"></label>
+                            <label class="attach-btn">🎥 Video <input type="file" id="video-upload" accept="video/*" style="display:none;" onchange="previewMedia('vid')"></label>
+                            <span id="file-name" style="font-size:0.8rem; align-self:center; color:var(--text-sub);"></span>
+                        </div>
+
+                        <button class="btn-main" style="width: auto; padding: 8px 20px;" onclick="crearPublicacion()">Publicar</button>
+                    </div>
+
+                    <div id="posts-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
+                </div>
+
+                <div id="tab-perfil" class="tab-content card">
+                    <h2 id="profile-title" style="display:flex; align-items:center; gap:8px;">👤 Perfil</h2>
+                    <p style="margin-top: 10px; color: var(--text-sub);" id="profile-info-text">Cargando...</p>
+                </div>
+
+                <div id="tab-mensajes" class="tab-content card">
+                    <h2>🔎 Buscar Cuentas Creadas y Chatear</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top:4px;">Encuentra usuarios para enviarles mensajes o llamadas.</p>
+                    
+                    <div style="margin-top:12px;">
+                        <input type="text" id="search-user-input" class="search-input" style="width:100%; border-radius:8px;" placeholder="🔎 Escribe el nombre de un usuario..." onkeyup="filtrarUsuarios()">
+                    </div>
+
+                    <div class="chat-container">
+                        <div class="contacts-list" id="contacts-list-box">
+                            <p id="no-users-msg" style="font-size:0.8rem; color:var(--text-sub);">Cargando usuarios...</p>
+                        </div>
+
+                        <div class="chat-window">
+                            <div>
+                                <h4 id="chat-with-title">Selecciona un usuario para chatear</h4>
+                                <hr style="margin:8px 0; border:none; border-top:1px solid var(--border-color);">
+                            </div>
+
+                            <div class="chat-history" id="chat-history-box">
+                                <div class="msg-bubble msg-them">Tus mensajes aparecerán aquí.</div>
+                            </div>
+
+                            <div>
+                                <div style="display:flex; gap:6px; margin-top:8px;">
+                                    <input type="text" id="chat-msg-input" class="search-input" style="flex:1;" placeholder="Escribe un mensaje...">
+                                    <button class="btn-main" style="width:auto; padding:6px 15px;" onclick="enviarMensajeChat()">Enviar</button>
+                                </div>
+                                <button class="btn-main" style="width:100%; padding:6px; margin-top:8px; background:#2ed573;" onclick="iniciarVideollamada()">📹 Hacer Videollamada</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="video-call-box" class="call-container">
+                        <h3>📹 Videollamada en curso...</h3>
+                        <p style="margin:15px 0;" id="call-status">🔴 Conectado</p>
+                        <button class="btn-main" style="width:auto; padding:8px 15px; background:#e74c3c;" onclick="colgarLlamada()">🔴 Finalizar Llamada</button>
+                    </div>
+                </div>
+
+                <div id="tab-media" class="tab-content card"><h2>📸 Mis Fotos y Videos</h2><p style="margin-top:10px;">Tus archivos subidos aparecerán aquí.</p></div>
+                <div id="tab-notificaciones" class="tab-content card"><h2>🔔 Notificaciones</h2><p style="margin-top:10px;" id="notif-text">Sin novedades por ahora.</p></div>
+
+            </section>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = "";
+        let userAge = 15;
+        let isVerified = false;
+        let activeContact = null;
+        let selectedMediaUrl = null;
+        let selectedMediaType = null;
+
+        window.onload = function() {
+            const activeUser = localStorage.getItem('socialD_activeSession');
+            if (activeUser) {
+                const users = obtenerUsuariosRegistrados();
+                if (users.includes(activeUser)) {
+                    const usersData = JSON.parse(localStorage.getItem('socialD_usersData')) || {};
+                    const age = usersData[activeUser] ? usersData[activeUser].age : 15;
+                    iniciarVistaFeed(activeUser, age);
+                } else {
+                    localStorage.removeItem('socialD_activeSession');
+                }
+            }
+        };
+
+        function solicitarPermisoNotificaciones() {
+            if ("Notification" in window) {
+                Notification.requestPermission();
+            }
+        }
+
+        function enviarNotificacionDispositivo(titulo, mensaje) {
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification(titulo, {
+                    body: mensaje,
+                    icon: "https://cdn-icons-png.flaticon.com/512/732/732200.png"
+                });
+            }
+        }
+
+        function obtenerUsuariosRegistrados() {
+            const users = localStorage.getItem('socialD_users');
+            return users ? JSON.parse(users) : [];
+        }
+
+        function guardarUsuario(nombre, edad) {
+            let users = obtenerUsuariosRegistrados();
+            if (!users.includes(nombre)) {
+                users.push(nombre);
+                localStorage.setItem('socialD_users', JSON.stringify(users));
+            }
+            
+            let usersData = JSON.parse(localStorage.getItem('socialD_usersData')) || {};
+            usersData[nombre] = { age: edad };
+            localStorage.setItem('socialD_usersData', JSON.stringify(usersData));
+        }
+
+        // FUNCIÓN DE ADMINISTRADOR: EXPULSAR / ELIMINAR CUENTA
+        function expulsarUsuario(nombre) {
+            if (currentUser.toLowerCase() !== "david mendoza") {
+                alert("Solo David Mendoza tiene permiso de expulsar cuentas.");
+                return;
+            }
+
+            if (confirm(`¿Estás seguro de que quieres eliminar la cuenta de ${nombre} y expulsarlo de la plataforma?`)) {
+                let users = obtenerUsuariosRegistrados();
+                users = users.filter(u => u.toLowerCase() !== nombre.toLowerCase());
+                localStorage.setItem('socialD_users', JSON.stringify(users));
+
+                let usersData = JSON.parse(localStorage.getItem('socialD_usersData')) || {};
+                delete usersData[nombre];
+                localStorage.setItem('socialD_usersData', JSON.stringify(usersData));
+
+                alert(`La cuenta de ${nombre} ha sido eliminada con éxito.`);
+                
+                if (activeContact === nombre) {
+                    activeContact = null;
+                    document.getElementById('chat-with-title').innerText = "Selecciona un usuario para chatear";
+                    document.getElementById('chat-history-box').innerHTML = `<div class="msg-bubble msg-them">El usuario fue expulsado.</div>`;
+                }
+
+                renderizarContactos();
+            }
+        }
+
+        function getChatKey(user1, user2) {
+            const sorted = [user1.toLowerCase(), user2.toLowerCase()].sort();
+            return `chat_${sorted[0]}_${sorted[1]}`;
+        }
+
+        function guardarMensajeEnMemoria(remitente, destinatario, texto, tipo = "text") {
+            const key = getChatKey(remitente, destinatario);
+            let mensajes = JSON.parse(localStorage.getItem(key)) || [];
+            mensajes.push({ sender: remitente, text: texto, type: tipo, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+            localStorage.setItem(key, JSON.stringify(mensajes));
+        }
+
+        function cargarHistorialChat(destinatario) {
+            const history = document.getElementById('chat-history-box');
+            history.innerHTML = "";
+
+            const key = getChatKey(currentUser, destinatario);
+            let mensajes = JSON.parse(localStorage.getItem(key)) || [];
+
+            if (mensajes.length === 0) {
+                history.innerHTML = `<div class="msg-bubble msg-them">Iniciaste una conversación con ${destinatario}.</div>`;
+                return;
+            }
+
+            mensajes.forEach(msg => {
+                const bubble = document.createElement('div');
+                if (msg.type === "call") {
+                    bubble.className = "msg-bubble msg-system";
+                    bubble.innerText = `📹 ${msg.text} (${msg.time})`;
+                } else if (msg.sender.toLowerCase() === currentUser.toLowerCase()) {
+                    bubble.className = "msg-bubble msg-me";
+                    bubble.innerText = msg.text;
+                } else {
+                    bubble.className = "msg-bubble msg-them";
+                    bubble.innerText = msg.text;
+                }
+                history.appendChild(bubble);
+            });
+
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function entrarAFeed() {
+            const inputVal = document.getElementById('user-input').value.trim();
+            const ageVal = parseInt(document.getElementById('age-input').value);
+            const ageChecked = document.getElementById('age-check').checked;
+
+            if (!ageChecked) {
+                alert("⚠️ Debes aceptar la casilla para confirmar que tienes 14 o 15 años y que no eres adulto.");
+                return;
+            }
+
+            if (isNaN(ageVal) || (ageVal !== 14 && ageVal !== 15)) {
+                alert("⚠️ Esta plataforma es únicamente para usuarios de 14 o 15 años.");
+                return;
+            }
+
+            const nombre = inputVal !== "" ? inputVal : "Usuario Anónimo";
+            guardarUsuario(nombre, ageVal);
+            
+            localStorage.setItem('socialD_activeSession', nombre);
+            iniciarVistaFeed(nombre, ageVal);
+        }
+
+        function iniciarVistaFeed(nombre, edad) {
+            currentUser = nombre;
+            userAge = edad;
+
+            solicitarPermisoNotificaciones();
+
+            isVerified = (currentUser.toLowerCase() === "david mendoza");
+            const badgeHTML = isVerified ? `<span class="verified-badge">✔</span>` : '';
+
+            document.getElementById('profile-tag').innerHTML = `👤 ${currentUser} ${badgeHTML} <span class="age-badge">${userAge} años</span>`;
+            document.getElementById('profile-title').innerHTML = `👤 ${currentUser} ${badgeHTML}`;
+            document.getElementById('profile-info-text').innerHTML = `Usuario: <strong>${currentUser}</strong> ${badgeHTML} | Edad: ${userAge} años | Estado: ${isVerified ? 'Administrador / Cuenta Oficial' : 'Cuenta Estándar'}`;
+
+            const darkBtn = document.getElementById('dark-toggle-btn');
+            if (userAge === 14 || userAge === 15) {
+                darkBtn.style.display = "flex";
+            } else {
+                darkBtn.style.display = "none";
+                document.body.classList.remove('dark-mode');
+            }
+
+            const postsContainer = document.getElementById('posts-container');
+            postsContainer.innerHTML = `
+                <div class="card">
+                    <div class="post-author">${currentUser} ${badgeHTML}</div>
+                    <p>¡Hola a todos! Acabo de entrar a Social D. 🚀</p>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="toggleLike(this)">❤️ <span class="likes-count">0</span> Me gusta</button>
+                    </div>
+                </div>
+            `;
+
+            renderizarContactos();
+
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('feed-screen').style.display = 'block';
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('socialD_activeSession');
+            document.getElementById('feed-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('user-input').value = "";
+            document.getElementById('age-check').checked = false;
+            activeContact = null;
+        }
+
+        function renderizarContactos(filtro = "") {
+            const listBox = document.getElementById('contacts-list-box');
+            listBox.innerHTML = "";
+
+            const todosLosUsuarios = obtenerUsuariosRegistrados();
+            const otrosUsuarios = todosLosUsuarios.filter(u => u.toLowerCase() !== currentUser.toLowerCase() && u.toLowerCase().includes(filtro.toLowerCase()));
+
+            if (otrosUsuarios.length === 0) {
+                listBox.innerHTML = `<p style="font-size:0.8rem; color:var(--text-sub); padding:10px;">No hay otros usuarios registrados aún.</p>`;
+                return;
+            }
+
+            otrosUsuarios.forEach(user => {
+                const badge = (user.toLowerCase() === "david mendoza") ? ' <span class="verified-badge">✔</span>' : '';
+                const item = document.createElement('div');
+                item.className = 'contact-item';
+
+                // Si David Mendoza inició sesión, muestra el botón para expulsar
+                let banButtonHTML = "";
+                if (currentUser.toLowerCase() === "david mendoza" && user.toLowerCase() !== "david mendoza") {
+                    banButtonHTML = `<button class="ban-btn" onclick="event.stopPropagation(); expulsarUsuario('${user}')">❌ Expulsar</button>`;
+                }
+
+                item.innerHTML = `<span>👤 ${user}${badge}</span> ${banButtonHTML}`;
+                item.onclick = function() { seleccionarContacto(user); };
+                listBox.appendChild(item);
+            });
+        }
+
+        function filtrarUsuarios() {
+            const query = document.getElementById('search-user-input').value;
+            renderizarContactos(query);
+        }
+
+        function seleccionarContacto(name) {
+            activeContact = name;
+            const badge = (name.toLowerCase() === "david mendoza") ? ' <span class="verified-badge">✔</span>' : '';
+            document.getElementById('chat-with-title').innerHTML = "Chat con: " + name + badge;
+            cargarHistorialChat(name);
+        }
+
+        function enviarMensajeChat() {
+            if (!activeContact) {
+                alert("Por favor busca y selecciona primero a una persona de la lista.");
+                return;
+            }
+
+            const input = document.getElementById('chat-msg-input');
+            const text = input.value.trim();
+            if (text === "") return;
+
+            guardarMensajeEnMemoria(currentUser, activeContact, text, "text");
+            cargarHistorialChat(activeContact);
+
+            input.value = "";
+            enviarNotificacionDispositivo("💬 Mensaje enviado", `Le enviaste un mensaje a ${activeContact}: "${text}"`);
+        }
+
+        function iniciarVideollamada() {
+            if (!activeContact) {
+                alert("Selecciona primero a un usuario para llamar.");
+                return;
+            }
+            document.getElementById('call-status').innerText = "🔴 Conectado en vivo con " + activeContact;
+            document.getElementById('video-call-box').style.display = 'block';
+
+            guardarMensajeEnMemoria(currentUser, activeContact, `Llamada iniciada por ${currentUser}`, "call");
+            cargarHistorialChat(activeContact);
+
+            enviarNotificacionDispositivo("📹 Videollamada de Social D", `Estás en una llamada en vivo con ${activeContact}`);
+        }
+
+        function colgarLlamada() {
+            document.getElementById('video-call-box').style.display = 'none';
+        }
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            if (element) element.classList.add('active');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function previewMedia(type) {
+            const fileInput = type === 'img' ? document.getElementById('image-upload') : document.getElementById('video-upload');
+            const file = fileInput.files[0];
+
+            if (file) {
+                selectedMediaUrl = URL.createObjectURL(file);
+                selectedMediaType = type;
+                document.getElementById('file-name').innerText = "📎 " + file.name;
+            }
+        }
+
+        function crearPublicacion() {
+            const textInput = document.getElementById('new-post-text');
+            const content = textInput.value.trim();
+
+            if (content === "" && !selectedMediaUrl) return;
+
+            const badgeHTML = isVerified ? `<span class="verified-badge">✔</span>` : '';
+            const postsContainer = document.getElementById('posts-container');
+            const newPost = document.createElement('div');
+            newPost.className = 'card';
+
+            let mediaHTML = "";
+            if (selectedMediaType === 'img') {
+                mediaHTML = `<img src="${selectedMediaUrl}" class="preview-media">`;
+            } else if (selectedMediaType === 'vid') {
+                mediaHTML = `<video src="${selectedMediaUrl}" controls class="preview-media"></video>`;
+            }
+
+            newPost.innerHTML = `
+                <div class="post-author">${currentUser} ${badgeHTML}</div>
+                <p>${content}</p>
+                ${mediaHTML}
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">❤️ <span class="likes-count">0</span> Me gusta</button>
+                </div>
+            `;
+
+            postsContainer.prepend(newPost);
+            
+            textInput.value = "";
+            selectedMediaUrl = null;
+            selectedMediaType = null;
+            document.getElementById('file-name').innerText = "";
+            document.getElementById('image-upload').value = "";
+            document.getElementById('video-upload').value = "";
+        }
+
+        function toggleLike(btn) {
+            const likesSpan = btn.querySelector('.likes-count');
+            let likes = parseInt(likesSpan.innerText);
+
+            if (btn.classList.contains('liked')) {
+                btn.classList.remove('liked');
+                likesSpan.innerText = likes - 1;
+            } else {
+                btn.classList.add('liked');
+                likesSpan.innerText = likes + 1;
+                         
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
